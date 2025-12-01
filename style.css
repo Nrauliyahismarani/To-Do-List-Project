@@ -39,3 +39,20 @@ button {
     border-radius: 5px;
     margin-bottom: 10px;
 }
+
+.task {
+    display: flex;
+    align-items: center;
+    margin: 4px 0;
+    font-size: 18px;
+}
+
+.task input[type="checkbox"] {
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.task span.done {
+    text-decoration: line-through;
+    color: gray;
+}

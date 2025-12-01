@@ -65,12 +65,32 @@ function tampilkanTugas() {
             area.appendChild(judul);
         }
 
-        daftarTugas[i].forEach((tugas) => {
+        daftarTugas[i].forEach((tugas, index) => {
             let box = document.createElement("div");
             box.className = "task";
-            box.textContent = "- " + tugas.namaTugas + " (" + tugas.status + ")";
+
+            // Checkbox
+            let checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = (tugas.status === "Selesai");
+
+            checkbox.addEventListener("change", () => {
+                tugas.status = checkbox.checked ? "Selesai" : "Belum Selesai";
+                tampilkanTugas(); // Refresh tampilan
+            });
+
+            // Nama tugas
+            let spanTugas = document.createElement("span");
+            spanTugas.textContent = tugas.namaTugas;
+
+            if (tugas.status === "Selesai") {
+                spanTugas.classList.add("done");
+            }
+
+            box.appendChild(checkbox);
+            box.appendChild(spanTugas);
             area.appendChild(box);
         });
-
+        
     }
 }
